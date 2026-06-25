@@ -5,48 +5,148 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>留学人格鉴定局 · 你适合出国留学吗？</title>
 <style>
+:root {
+  --bg-start: #0f0c29;
+  --bg-mid: #302b63;
+  --bg-end: #24243e;
+  --accent: #f7971e;
+  --accent2: #ffd200;
+  --accent-glow: rgba(247,151,30,.4);
+  --btn-bg: linear-gradient(135deg,#f7971e,#ff6a00);
+  --btn-shadow: rgba(247,151,30,.4);
+  --btn-hover-shadow: rgba(247,151,30,.6);
+  --progress-bg: linear-gradient(90deg,#f7971e,#ffd200);
+  --h1-gradient: linear-gradient(135deg,#f7971e,#ffd200,#f7971e);
+  --counter-color: #ffd200;
+  --option-hover-border: #f7971e;
+  --option-hover-bg: rgba(247,151,30,.08);
+  --option-selected-border: #ffd200;
+  --option-selected-bg: rgba(255,210,0,.12);
+  --option-selected-color: #ffd200;
+  --score-gradient: linear-gradient(135deg,#f7971e,#ffd200);
+  --grade-color: #ffd200;
+  --card-accent: #ffd200;
+  --country-border: rgba(255,210,0,.4);
+  --country-color: #ffd200;
+  --country-bg: rgba(255,210,0,.08);
+  --verdict-bg: linear-gradient(135deg,rgba(247,151,30,.12),rgba(255,210,0,.08));
+  --verdict-border: rgba(255,210,0,.3);
+  --verdict-color: #ffd200;
+  --splash-btn-bg: linear-gradient(135deg,#f7971e,#ff6a00);
+  --splash-btn-shadow: rgba(247,151,30,.4);
+  --splash-btn-hover-shadow: rgba(247,151,30,.6);
+  --splash-btn2-bg: linear-gradient(135deg,#c9a84c,#a68a3a);
+  --splash-btn2-shadow: rgba(201,168,76,.4);
+  --splash-btn2-hover-shadow: rgba(201,168,76,.6);
+  --switch-color: #aaa;
+  --switch-hover: #ffd200;
+}
+
+body.parent-theme {
+  --bg-start: #0a1628;
+  --bg-mid: #152240;
+  --bg-end: #0d1f3c;
+  --accent: #c9a84c;
+  --accent2: #e8d5a3;
+  --accent-glow: rgba(201,168,76,.4);
+  --btn-bg: linear-gradient(135deg,#c9a84c,#a68a3a);
+  --btn-shadow: rgba(201,168,76,.4);
+  --btn-hover-shadow: rgba(201,168,76,.6);
+  --progress-bg: linear-gradient(90deg,#c9a84c,#e8d5a3);
+  --h1-gradient: linear-gradient(135deg,#c9a84c,#e8d5a3,#c9a84c);
+  --counter-color: #e8d5a3;
+  --option-hover-border: #c9a84c;
+  --option-hover-bg: rgba(201,168,76,.08);
+  --option-selected-border: #e8d5a3;
+  --option-selected-bg: rgba(232,213,163,.12);
+  --option-selected-color: #e8d5a3;
+  --score-gradient: linear-gradient(135deg,#c9a84c,#e8d5a3);
+  --grade-color: #e8d5a3;
+  --card-accent: #e8d5a3;
+  --country-border: rgba(232,213,163,.4);
+  --country-color: #e8d5a3;
+  --country-bg: rgba(232,213,163,.08);
+  --verdict-bg: linear-gradient(135deg,rgba(201,168,76,.12),rgba(232,213,163,.08));
+  --verdict-border: rgba(232,213,163,.3);
+  --verdict-color: #e8d5a3;
+  --splash-btn-bg: linear-gradient(135deg,#c9a84c,#a68a3a);
+  --splash-btn-shadow: rgba(201,168,76,.4);
+  --splash-btn-hover-shadow: rgba(201,168,76,.6);
+  --splash-btn2-bg: linear-gradient(135deg,#f7971e,#ff6a00);
+  --splash-btn2-shadow: rgba(247,151,30,.4);
+  --splash-btn2-hover-shadow: rgba(247,151,30,.6);
+  --switch-color: #8899aa;
+  --switch-hover: #e8d5a3;
+}
+
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#e0e0e0}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gradient(135deg,var(--bg-start),var(--bg-mid),var(--bg-end));min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#e0e0e0;transition:background 0.6s ease}
 .container{max-width:700px;width:100%}
 .progress-wrap{background:rgba(255,255,255,.1);border-radius:20px;height:8px;margin-bottom:20px;overflow:hidden}
-.progress-bar{height:100%;background:linear-gradient(90deg,#f7971e,#ffd200);border-radius:20px;transition:width .5s ease;width:0%}
+.progress-bar{height:100%;background:var(--progress-bg);border-radius:20px;transition:width .5s ease;width:0%}
 .progress-text{text-align:right;font-size:12px;color:#aaa;margin-bottom:6px}
 
 .screen{display:none}
 .screen.active{display:block}
 
+/* 首页 */
 .splash{text-align:center;padding:60px 20px}
-.splash h1{font-size:42px;background:linear-gradient(135deg,#f7971e,#ffd200,#f7971e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
-.splash .sub{font-size:16px;color:#aaa;margin-bottom:40px}
+.splash h1{font-size:42px;background:var(--h1-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.splash .sub{font-size:16px;color:#aaa;margin-bottom:10px}
+.splash .sub-desc{font-size:14px;color:#777;margin-bottom:36px;line-height:1.6}
 .splash .emoji-deco{font-size:60px;margin-bottom:20px}
-.btn{display:inline-block;padding:14px 48px;border-radius:30px;border:none;font-size:18px;font-weight:700;cursor:pointer;transition:all .3s;color:#fff;background:linear-gradient(135deg,#f7971e,#ff6a00);box-shadow:0 4px 20px rgba(247,151,30,.4)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(247,151,30,.6)}
+.splash .version-select{display:flex;flex-direction:column;gap:16px;align-items:center;margin-bottom:12px}
+.btn{display:inline-block;padding:14px 36px;border-radius:30px;border:none;font-size:18px;font-weight:700;cursor:pointer;transition:all .3s;color:#fff}
+.btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(0)}
+.btn-student{background:linear-gradient(135deg,#f7971e,#ff6a00);box-shadow:0 4px 20px rgba(247,151,30,.4);min-width:260px}
+.btn-student:hover{box-shadow:0 8px 30px rgba(247,151,30,.6)}
+.btn-parent{background:linear-gradient(135deg,#c9a84c,#a68a3a);box-shadow:0 4px 20px rgba(201,168,76,.4);min-width:260px}
+.btn-parent:hover{box-shadow:0 8px 30px rgba(201,168,76,.6)}
+.version-badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px;vertical-align:middle}
+.badge-student{background:rgba(247,151,30,.2);color:#ffd200}
+.badge-parent{background:rgba(201,168,76,.2);color:#e8d5a3}
 
+/* 答题 */
 .quiz{padding:20px 0}
-.question-counter{font-size:13px;color:#ffd200;margin-bottom:16px;font-weight:600}
+.question-counter{font-size:13px;color:var(--counter-color);margin-bottom:16px;font-weight:600}
 .question-text{font-size:20px;font-weight:700;margin-bottom:24px;line-height:1.5;color:#fff}
 .options{display:flex;flex-direction:column;gap:12px}
 .option{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 18px;cursor:pointer;transition:all .25s;font-size:15px;display:flex;align-items:center;gap:12px;color:#ccc}
-.option:hover{border-color:#f7971e;background:rgba(247,151,30,.08);color:#fff}
-.option.selected{border-color:#ffd200;background:rgba(255,210,0,.12);color:#ffd200;pointer-events:none}
-.option .opt-icon{font-size:24px;flex-shrink:0}
+.option:hover{border-color:var(--option-hover-border);background:var(--option-hover-bg);color:#fff}
+.option.selected{border-color:var(--option-selected-border);background:var(--option-selected-bg);color:var(--option-selected-color);pointer-events:none}
+.option .opt-label{font-size:13px;font-weight:700;color:var(--accent);flex-shrink:0;width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px}
 
+/* 结果 */
 .result{padding:20px 0;text-align:center}
-.result-score{font-size:80px;font-weight:900;background:linear-gradient(135deg,#f7971e,#ffd200);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.result-score{font-size:80px;font-weight:900;background:var(--score-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
 .result-label{font-size:16px;color:#aaa;margin-bottom:6px}
-.result-grade{font-size:28px;font-weight:700;margin:12px 0;color:#ffd200}
+.result-grade{font-size:28px;font-weight:700;margin:12px 0;color:var(--grade-color)}
 .result-tagline{margin:8px 0 20px;font-size:16px;color:#ccc;line-height:1.6}
 .result-card{border-radius:16px;padding:24px;margin:16px 0;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-.result-card h3{font-size:18px;margin-bottom:12px;color:#ffd200}
+.result-card h3{font-size:18px;margin-bottom:12px;color:var(--card-accent)}
 .dim{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;font-size:14px}
 .dim-bar-bg{width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin-bottom:12px}
 .dim-bar-fill{height:100%;border-radius:3px;transition:width 1s ease}
 .country-match{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.country-tag{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(255,210,0,.4);color:#ffd200;background:rgba(255,210,0,.08)}
+.country-tag{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid var(--country-border);color:var(--country-color);background:var(--country-bg)}
 .retry-btn{margin-top:30px}
+.retry-btn{background:var(--btn-bg);box-shadow:0 4px 20px var(--btn-shadow);padding:14px 48px}
+.retry-btn:hover{box-shadow:0 8px 30px var(--btn-hover-shadow)}
 .footer-note{margin-top:20px;font-size:12px;color:#666;line-height:1.6}
-@media(max-width:500px){.splash h1{font-size:30px}.result-score{font-size:60px}.question-text{font-size:17px}}
+.verdict-box{border-radius:16px;padding:24px;margin:16px 0;text-align:left;background:var(--verdict-bg);border:1px solid var(--verdict-border)}
+.verdict-box p{font-size:15px;color:var(--verdict-color);line-height:1.8}
+.verdict-box h3{font-size:18px;margin-bottom:12px;color:var(--card-accent)}
+.switch-version{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.switch-version a{color:var(--switch-color);text-decoration:none;font-size:14px;transition:color .2s;cursor:pointer}
+.switch-version a:hover{color:var(--switch-hover);text-decoration:underline}
+
+@media(max-width:500px){
+  .splash h1{font-size:30px}
+  .result-score{font-size:60px}
+  .question-text{font-size:17px}
+  .btn{min-width:auto;width:90%}
+}
 </style>
 </head>
 <body>
@@ -61,8 +161,12 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
   <div class="splash">
     <div class="emoji-deco">🌍✈️🎓</div>
     <h1>留学人格鉴定局</h1>
-    <p class="sub">回答 12 道灵魂拷问，看看你骨子里是不是留学圣体</p>
-    <button class="btn" id="startBtn">开始鉴定</button>
+    <p class="sub">回答 12 道问题，测测你 / 你的孩子是否适合出国留学</p>
+    <p class="sub-desc">请选择适合你的版本</p>
+    <div class="version-select">
+      <button class="btn btn-student" id="btnStudent">🎓 学生自测版</button>
+      <button class="btn btn-parent" id="btnParent">👨‍👩‍👧 家长观察版</button>
+    </div>
   </div>
 </div>
 
@@ -76,23 +180,24 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
 
 <div class="screen" id="result">
   <div class="result">
-    <div class="result-label">你的留学适配指数</div>
+    <div class="result-label" id="resultLabel">你的留学适配指数</div>
     <div class="result-score" id="scoreNum">0</div>
     <div class="result-grade" id="gradeText"></div>
     <div class="result-tagline" id="taglineText"></div>
     <div class="result-card">
-      <h3>各维度得分</h3>
+      <h3>六维能力图</h3>
       <div id="dimBars"></div>
     </div>
     <div class="result-card">
-      <h3>推荐留学国家</h3>
+      <h3>推荐留学方向</h3>
       <div class="country-match" id="countryTags"></div>
     </div>
-    <div class="result-card" style="background:linear-gradient(135deg,rgba(247,151,30,.12),rgba(255,210,0,.08));border-color:rgba(255,210,0,.3);text-align:center">
-      <span id="funnyVerdict" style="font-size:15px;color:#ffd200;line-height:1.7"></span>
-    </div>
+    <div id="verdictArea"></div>
     <button class="btn retry-btn" id="retryBtn">再来一次</button>
-    <div class="footer-note">* 本测试仅供娱乐，真实留学决策请结合实际情况与专业咨询。</div>
+    <div class="switch-version">
+      <a id="switchLink">切换到另一个版本 →</a>
+    </div>
+    <div class="footer-note">* 本测试仅供参考，真实留学决策请结合实际情况与专业咨询。</div>
   </div>
 </div>
 
@@ -100,7 +205,8 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
 
 <script>
 (function(){
-  var dims = {
+  // ========== 维度定义 ==========
+  var studentDims = {
     economy:{name:'经济力',icon:'💰',max:12},
     language:{name:'语言力',icon:'🗣️',max:12},
     independence:{name:'独立力',icon:'🛠️',max:12},
@@ -109,85 +215,194 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
     motivation:{name:'内驱力',icon:'🔥',max:12}
   };
 
-  var questions = [
+  var parentDims = {
+    economy:{name:'经济准备度',icon:'💰',max:12},
+    autonomy:{name:'自主学习力',icon:'📚',max:12},
+    independence:{name:'生活自理力',icon:'🛠️',max:12},
+    resilience:{name:'情绪韧性',icon:'🌍',max:12},
+    social:{name:'社交融入力',icon:'💪',max:12},
+    clarity:{name:'目标清晰度',icon:'🎯',max:12}
+  };
+
+  // ========== 学生版题库 ==========
+  var studentQuestions = [
     {dim:'economy',q:'拿到梦中情校offer，但学费比预算高了40%，你会？',opts:[
-      {text:'立刻盘算奖学金和打工方案，先拿下再说',score:4,icon:'🧮'},
-      {text:'和家里商量，看能不能凑一凑',score:3,icon:'📞'},
-      {text:'直接放弃，换一所便宜的学校',score:1,icon:'✋'},
-      {text:'先哭一晚上，第二天再决定',score:2,icon:'😭'}
+      {text:'立刻盘算奖学金和打工方案，先拿下再说',score:4},
+      {text:'和家里商量，看能不能凑一凑',score:3},
+      {text:'先哭一晚上，第二天再决定',score:2},
+      {text:'直接放弃，换一所便宜的学校',score:1}
     ]},
     {dim:'economy',q:'看到同学去冰岛看极光，你的反应是？',opts:[
-      {text:'真棒！我暑假打工攒的钱也够去东南亚了',score:4,icon:'😎'},
-      {text:'羡慕，但默默算了下余额，决定周边游',score:3,icon:'🤔'},
-      {text:'立刻找爸妈要钱，我也要去',score:1,icon:'👶'},
-      {text:'关掉朋友圈，假装没看见',score:2,icon:'🙈'}
+      {text:'真棒！我暑假打工攒的钱也够去东南亚了',score:4},
+      {text:'羡慕，但默默算了下余额，决定周边游',score:3},
+      {text:'关掉朋友圈，假装没看见',score:2},
+      {text:'立刻找爸妈要钱，我也要去',score:1}
     ]},
     {dim:'language',q:'咖啡店遇到外国人用英语问路，你会？',opts:[
-      {text:'流利指路，还顺便推荐了本地美食',score:4,icon:'🗣️'},
-      {text:'听懂大意，用手势和关键词勉强沟通',score:3,icon:'👋'},
-      {text:'掏出手机打开翻译App让他自己看',score:2,icon:'📱'},
-      {text:'满脸通红，摇手跑开',score:1,icon:'🏃'}
+      {text:'流利指路，还顺便推荐了本地美食',score:4},
+      {text:'听懂大意，用手势和关键词勉强沟通',score:3},
+      {text:'掏出手机打开翻译App让他自己看',score:2},
+      {text:'满脸通红，摇手跑开',score:1}
     ]},
     {dim:'language',q:'无字幕英文电影你能理解多少？',opts:[
-      {text:'80%以上，偶尔查一两个俚语',score:4,icon:'🎬'},
-      {text:'50%左右，剧情大概能跟上',score:3,icon:'🍿'},
-      {text:'30%，靠画面和猜',score:2,icon:'🤷'},
-      {text:'有英文字幕吗？',score:1,icon:'😅'}
+      {text:'80%以上，偶尔查一两个俚语',score:4},
+      {text:'50%左右，剧情大概能跟上',score:3},
+      {text:'30%，靠画面和猜',score:2},
+      {text:'有英文字幕吗？',score:1}
     ]},
     {dim:'independence',q:'洗衣机坏了，室友都不在，你会？',opts:[
-      {text:'打开YouTube搜教程自己动手修',score:4,icon:'🔧'},
-      {text:'打电话给房东报修',score:3,icon:'📞'},
-      {text:'把衣服攒着等室友回来再说',score:1,icon:'🧺'},
-      {text:'用手洗，凑合过',score:2,icon:'🤲'}
+      {text:'打开YouTube搜教程自己动手修',score:4},
+      {text:'打电话给房东报修',score:3},
+      {text:'用手洗，凑合过',score:2},
+      {text:'把衣服攒着等室友回来再说',score:1}
     ]},
     {dim:'independence',q:'独自在家三天，你的晚餐是？',opts:[
-      {text:'自己买菜做饭，两菜一汤安排上',score:4,icon:'🍳'},
-      {text:'外卖续命，但至少每天换花样',score:3,icon:'🥡'},
-      {text:'泡面加蛋，已经很努力了',score:2,icon:'🍜'},
-      {text:'零食+冰箱里一切能直接吃的',score:1,icon:'🍪'}
+      {text:'自己买菜做饭，两菜一汤安排上',score:4},
+      {text:'外卖续命，但至少每天换花样',score:3},
+      {text:'泡面加蛋，已经很努力了',score:2},
+      {text:'零食+冰箱里一切能直接吃的',score:1}
     ]},
     {dim:'adapt',q:'新城市手机没信号找不到路，你会？',opts:[
-      {text:'找路人问路，顺便聊两句了解城市',score:4,icon:'🧭'},
-      {text:'找咖啡店蹭Wi-Fi重新导航',score:3,icon:'☕'},
-      {text:'焦虑但硬着头皮继续走',score:2,icon:'😰'},
-      {text:'原地崩溃，打车回酒店',score:1,icon:'🚕'}
+      {text:'找路人问路，顺便聊两句了解城市',score:4},
+      {text:'找咖啡店蹭Wi-Fi重新导航',score:3},
+      {text:'焦虑但硬着头皮继续走',score:2},
+      {text:'原地崩溃，打车回酒店',score:1}
     ]},
     {dim:'adapt',q:'食堂菜和你的口味完全不同，你会？',opts:[
-      {text:'当成美食探险，每天尝试新东西',score:4,icon:'🍽️'},
-      {text:'偶尔吃食堂，偶尔自己做中餐',score:3,icon:'🥘'},
-      {text:'天天吃那一样能接受的',score:2,icon:'😐'},
-      {text:'拒绝食堂，只吃自己带的',score:1,icon:'🙅'}
+      {text:'当成美食探险，每天尝试新东西',score:4},
+      {text:'偶尔吃食堂，偶尔自己做中餐',score:3},
+      {text:'天天吃那一样能接受的',score:2},
+      {text:'拒绝食堂，只吃自己带的',score:1}
     ]},
     {dim:'grittiness',q:'凌晨两点，论文还有3000字，DDL早上8点',opts:[
-      {text:'泡咖啡列大纲开始冲刺，又不是第一次',score:4,icon:'☕'},
-      {text:'先写最重要的，剩下的删减凑合交',score:3,icon:'✂️'},
-      {text:'焦虑地来回走，写了删删了写',score:2,icon:'😵'},
-      {text:'申请延期，然后心安理得睡觉',score:1,icon:'🛌'}
+      {text:'泡咖啡列大纲开始冲刺，又不是第一次',score:4},
+      {text:'先写最重要的，剩下的删减凑合交',score:3},
+      {text:'焦虑地来回走，写了删删了写',score:2},
+      {text:'申请延期，然后心安理得睡觉',score:1}
     ]},
     {dim:'grittiness',q:'小组作业队友全部消失，你一人扛全部',opts:[
-      {text:'Fine我全干了，但下次绝不和他们组队',score:4,icon:'😤'},
-      {text:'给教授写邮件说明情况请求延期',score:3,icon:'📧'},
-      {text:'边做边骂但还是做完了',score:2,icon:'🤬'},
-      {text:'算了，我也不做了，大家一起挂',score:1,icon:'🤝'}
+      {text:'Fine我全干了，但下次绝不和他们组队',score:4},
+      {text:'给教授写邮件说明情况请求延期',score:3},
+      {text:'边做边骂但还是做完了',score:2},
+      {text:'算了，我也不做了，大家一起挂',score:1}
     ]},
     {dim:'motivation',q:'你为什么想出国留学？',opts:[
-      {text:'有明确的学术/职业目标，国外资源更适合',score:4,icon:'🎯'},
-      {text:'想看看更大的世界，顺便拿个学位',score:3,icon:'🌏'},
-      {text:'身边人都去了，我不去好像落后了',score:2,icon:'🏃'},
-      {text:'爸妈让我去的，我也不知道为啥',score:1,icon:'👨‍👩‍👧'}
+      {text:'有明确的学术/职业目标，国外资源更适合',score:4},
+      {text:'想看看更大的世界，顺便拿个学位',score:3},
+      {text:'身边人都去了，我不去好像落后了',score:2},
+      {text:'爸妈让我去的，我也不知道为啥',score:1}
     ]},
     {dim:'motivation',q:'周末没人管你，你会怎么安排？',opts:[
-      {text:'上午学新东西，下午运动社交，晚上放松',score:4,icon:'📅'},
-      {text:'睡到自然醒，看看书刷刷剧',score:3,icon:'🛋️'},
-      {text:'打游戏到天黑然后懊悔',score:2,icon:'🎮'},
-      {text:'什么是安排？我连今天星期几都不知道',score:1,icon:'🌀'}
+      {text:'上午学新东西，下午运动社交，晚上放松',score:4},
+      {text:'睡到自然醒，看看书刷刷剧',score:3},
+      {text:'打游戏到天黑然后懊悔',score:2},
+      {text:'什么是安排？我连今天星期几都不知道',score:1}
     ]}
   ];
 
-  var totalQ = questions.length;
-  var curQ = 0;
-  var scores = {economy:0,language:0,independence:0,adapt:0,grittiness:0,motivation:0};
+  // ========== 家长版题库 ==========
+  var parentQuestions = [
+    {dim:'economy',q:'孩子说"同学都出国了我也要去"，你的第一反应是？',opts:[
+      {text:'查账户，开始认真规划预算',score:4},
+      {text:'觉得有道理但不着急，先观望',score:3},
+      {text:'先问孩子自己对留学了解多少',score:2},
+      {text:'攀比心态要不得，直接拒绝',score:1}
+    ]},
+    {dim:'economy',q:'如果留学总花费比预期超出30%，你们家的反应是？',opts:[
+      {text:'有应急储备，调整后能覆盖',score:4},
+      {text:'需要凑一凑，但不是大问题',score:3},
+      {text:'压力很大，可能需要借贷',score:2},
+      {text:'完全超出承受范围',score:1}
+    ]},
+    {dim:'autonomy',q:'周末早上10点，你推开孩子房门，通常看到的是？',opts:[
+      {text:'已经在书桌前学习/阅读',score:4},
+      {text:'还在睡，但昨晚确实学到很晚',score:3},
+      {text:'在打游戏/刷手机',score:2},
+      {text:'叫他起床还得三催四请',score:1}
+    ]},
+    {dim:'autonomy',q:'孩子最近一次主动找你讨论学习问题是什么时候？',opts:[
+      {text:'这周就有，经常主动聊',score:4},
+      {text:'上个月有过一两次',score:3},
+      {text:'只有考试前才会问',score:2},
+      {text:'从不主动，都是我问他才说',score:1}
+    ]},
+    {dim:'independence',q:'孩子住校/夏令营回来后，行李箱的状态是？',opts:[
+      {text:'衣物叠好分装整齐',score:4},
+      {text:'大部分还行，有点乱',score:3},
+      {text:'所有东西揉成一团',score:2},
+      {text:'丢了好几样东西',score:1}
+    ]},
+    {dim:'independence',q:'让孩子独立做一顿晚饭（不叫外卖），你觉得？',opts:[
+      {text:'完全可以，他/她经常做',score:4},
+      {text:'能做，但需要我在旁边指导',score:3},
+      {text:'勉强能煮个泡面加蛋',score:2},
+      {text:'厨房会被他/她炸掉',score:1}
+    ]},
+    {dim:'resilience',q:'孩子某次重要考试考砸了，通常的反应是？',opts:[
+      {text:'自己分析原因，制定改进计划',score:4},
+      {text:'难过一两天，但能自我调节',score:3},
+      {text:'需要你反复安慰才能缓过来',score:2},
+      {text:'大发脾气或彻底放弃',score:1}
+    ]},
+    {dim:'resilience',q:'孩子和好朋友闹矛盾了，通常？',opts:[
+      {text:'主动沟通解决，不拖过夜',score:4},
+      {text:'冷战一两天，然后自己好了',score:3},
+      {text:'来找你诉苦，需要你出面调解',score:2},
+      {text:'情绪崩溃，很久走不出来',score:1}
+    ]},
+    {dim:'social',q:'孩子转到新班级/新环境后，多久交到朋友？',opts:[
+      {text:'第一周就有了新伙伴',score:4},
+      {text:'一个月内逐渐融入',score:3},
+      {text:'一学期了还是那几个人',score:2},
+      {text:'基本独来独往',score:1}
+    ]},
+    {dim:'social',q:'孩子在团队项目中的角色通常是？',opts:[
+      {text:'自然成为组织者或核心成员',score:4},
+      {text:'积极参与，配合度很高',score:3},
+      {text:'跟着做，不太主动发言',score:2},
+      {text:'能躲就躲，不喜欢团队合作',score:1}
+    ]},
+    {dim:'clarity',q:'孩子聊起留学时，对目标学校和专业的了解程度？',opts:[
+      {text:'能说清为什么选这个学校/专业，做过调研',score:4},
+      {text:'大概知道想去哪个国家，专业还没想好',score:3},
+      {text:'只知道"想出国"，其他一问三不知',score:2},
+      {text:'是你说要出国，孩子其实没想法',score:1}
+    ]},
+    {dim:'clarity',q:'孩子对未来的职业方向？',opts:[
+      {text:'有清晰的规划，留学是其中一环',score:4},
+      {text:'有几个方向在考虑，还在探索',score:3},
+      {text:'模糊，走一步看一步',score:2},
+      {text:'从没认真想过',score:1}
+    ]}
+  ];
 
+  // ========== 状态变量 ==========
+  var version = 'student'; // 'student' | 'parent'
+  var dims, questions, totalQ, curQ, scores;
+  var colors = {
+    economy:'#f7971e',language:'#56ab2f',independence:'#4facfe',
+    adapt:'#fa709a',grittiness:'#a18cd1',motivation:'#f093fb',
+    autonomy:'#56ab2f',resilience:'#fa709a',social:'#a18cd1',clarity:'#f093fb'
+  };
+
+  function initForVersion(ver){
+    version = ver;
+    if(ver === 'parent'){
+      dims = parentDims;
+      questions = parentQuestions;
+      document.body.classList.add('parent-theme');
+    } else {
+      dims = studentDims;
+      questions = studentQuestions;
+      document.body.classList.remove('parent-theme');
+    }
+    totalQ = questions.length;
+    curQ = 0;
+    scores = {};
+    Object.keys(dims).forEach(function(k){ scores[k] = 0; });
+  }
+
+  // ========== 界面控制 ==========
   function showScreen(name){
     ['splash','quiz','result'].forEach(function(id){
       document.getElementById(id).classList.remove('active');
@@ -208,10 +423,11 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
     document.getElementById('qText').textContent = q.q;
     var optsDiv = document.getElementById('qOptions');
     optsDiv.innerHTML = '';
+    var labels = ['A','B','C','D'];
     q.opts.forEach(function(opt, i){
       var div = document.createElement('div');
       div.className = 'option';
-      div.innerHTML = '<span class="opt-icon">'+opt.icon+'</span>'+opt.text;
+      div.innerHTML = '<span class="opt-label">'+labels[i]+'</span>'+opt.text;
       div.addEventListener('click', function(){
         var allOpts = optsDiv.querySelectorAll('.option');
         allOpts.forEach(function(o){ o.classList.remove('selected'); });
@@ -224,14 +440,14 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
     updateProgress();
   }
 
-  function animateScore(target){
+  function animateScore(target, cb){
     var el = document.getElementById('scoreNum');
     var cur = 0;
     var step = Math.max(1, Math.ceil(target/40));
     var timer = setInterval(function(){
       cur += step;
-      if(cur >= target){ cur = target; clearInterval(timer); }
-      el.textContent = cur;
+      if(cur >= target){ cur = target; clearInterval(timer); el.textContent = cur; if(cb) cb(); }
+      else { el.textContent = cur; }
     }, 30);
   }
 
@@ -245,57 +461,172 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
       maxTotal += dims[k].max;
     });
     var pct = Math.round((total/maxTotal)*100);
-    animateScore(pct);
 
-    var grade, tagline, countries, verdict;
-    if(pct >= 85){
-      grade = '🌟 留学圣体';
-      tagline = '你就是为留学而生的！独立、抗压、语言全在线，去哪儿都能活得精彩。';
-      countries = ['🇺🇸 美国','🇬🇧 英国','🇨🇦 加拿大','🇦🇺 澳大利亚'];
-      verdict = '鉴定结果：你的灵魂里住着一个世界公民。建议立刻开始准备材料，世界在等你。';
-    } else if(pct >= 70){
-      grade = '🔥 潜力选手';
-      tagline = '基础扎实，少数维度加把劲就能起飞。建议针对性补短板。';
-      countries = ['🇨🇦 加拿大','🇦🇺 澳大利亚','🇳🇱 荷兰','🇩🇪 德国'];
-      verdict = '鉴定结果：你离留学圣体只差临门一脚。找个靠谱顾问聊聊，你会更有信心。';
-    } else if(pct >= 50){
-      grade = '🤔 待打磨型';
-      tagline = '有留学的潜质，但需要先在舒适区外多练练手，提升自理和适应能力。';
-      countries = ['🇸🇬 新加坡','🇲🇾 马来西亚','🇯🇵 日本','🇰🇷 韩国'];
-      verdict = '鉴定结果：先别急着飞。建议先来一次独自旅行，或参加短期交换项目试试水。';
-    } else if(pct >= 30){
-      grade = '🛑 需要好好想想';
-      tagline = '目前的状态直接出国可能会比较吃力。不是说你不行，是时机还没到。';
-      countries = ['🇨🇳 国内名校也不错','🇭🇰 香港（中英环境过渡）'];
-      verdict = '鉴定结果：别灰心！很多人都是先在国内练级再出去的。先提升语言和独立能力，再来测一次。';
+    // 更新标签
+    if(version === 'parent'){
+      document.getElementById('resultLabel').textContent = '孩子的留学适配指数';
     } else {
-      grade = '🏠 先别急着飞';
-      tagline = '现阶段在国内深耕可能是更好的选择。留学不是唯一的路，适合自己的才是最好的。';
-      countries = ['🇨🇳 国内深耕','可以考虑短期游学体验'];
-      verdict = '鉴定结果：留学不是万能的。你在国内也能发光，关键是想清楚自己要什么。';
+      document.getElementById('resultLabel').textContent = '你的留学适配指数';
+    }
+
+    animateScore(pct, function(){
+      // 动画结束后展示详情
+    });
+
+    var grade, tagline, countries;
+
+    if(version === 'student'){
+      // 学生版分级
+      if(pct >= 85){
+        grade = '🌟 留学圣体';
+        tagline = '你就是为留学而生的！独立、抗压、语言全在线，去哪儿都能活得精彩。';
+        countries = ['🇺🇸 美国','🇬🇧 英国','🇨🇦 加拿大','🇦🇺 澳大利亚'];
+      } else if(pct >= 70){
+        grade = '🔥 潜力选手';
+        tagline = '基础扎实，少数维度加把劲就能起飞。建议针对性补短板。';
+        countries = ['🇨🇦 加拿大','🇦🇺 澳大利亚','🇳🇱 荷兰','🇩🇪 德国'];
+      } else if(pct >= 50){
+        grade = '🤔 待打磨型';
+        tagline = '有留学的潜质，但需要先在舒适区外多练练手，提升自理和适应能力。';
+        countries = ['🇸🇬 新加坡','🇲🇾 马来西亚','🇯🇵 日本','🇰🇷 韩国'];
+      } else if(pct >= 30){
+        grade = '🛑 需要好好想想';
+        tagline = '目前的状态直接出国可能会比较吃力。不是说你不行，是时机还没到。';
+        countries = ['🇨🇳 国内名校也不错','🇭🇰 香港（中英环境过渡）'];
+      } else {
+        grade = '🏠 先别急着飞';
+        tagline = '现阶段在国内深耕可能是更好的选择。留学不是唯一的路，适合自己的才是最好的。';
+        countries = ['🇨🇳 国内深耕','可以考虑短期游学体验'];
+      }
+    } else {
+      // 家长版分级
+      if(pct >= 85){
+        grade = '✅ 很放心——孩子准备好了';
+        tagline = '孩子在各个维度都表现出较强的留学适应性，无论是经济规划、自主能力还是心理韧性，都让人比较放心。';
+        countries = ['🇺🇸 美国','🇬🇧 英国','🇨🇦 加拿大','🇦🇺 澳大利亚'];
+      } else if(pct >= 70){
+        grade = '👍 基本放心——差一点火候';
+        tagline = '孩子整体基础不错，但在某些维度上还有提升空间。针对性地补一补短板，留学之路会更顺畅。';
+        countries = ['🇨🇦 加拿大','🇦🇺 澳大利亚','🇳🇱 荷兰','🇩🇪 德国'];
+      } else if(pct >= 50){
+        grade = '🔧 需要练练——先在国内磨一磨';
+        tagline = '孩子具备一定的留学潜质，但目前部分核心能力尚未成熟。建议先在国内通过短期交换、独立生活等方式锻炼。';
+        countries = ['🇸🇬 新加坡','🇲🇾 马来西亚','🇯🇵 日本','🇰🇷 韩国'];
+      } else if(pct >= 30){
+        grade = '⏳ 再等等——时机还不成熟';
+        tagline = '以孩子目前的状态，直接出国可能会面临较大挑战。不妨先在国内打好基础，等各项能力再成长一些。';
+        countries = ['🇨🇳 国内名校也不错','🇭🇰 香港（中英环境过渡）'];
+      } else {
+        grade = '🏠 先别考虑——在国内打好基础';
+        tagline = '现阶段孩子可能更适合在国内深耕。留学不是唯一出路，在国内扎扎实实成长同样有很多机会。';
+        countries = ['🇨🇳 国内深耕','可以考虑短期游学体验'];
+      }
     }
 
     document.getElementById('gradeText').textContent = grade;
     document.getElementById('taglineText').textContent = tagline;
-    document.getElementById('funnyVerdict').textContent = verdict;
 
-    var colors = {economy:'#f7971e',language:'#56ab2f',independence:'#4facfe',adapt:'#fa709a',grittiness:'#a18cd1',motivation:'#f093fb'};
+    // 六维条形图
     var dimBars = document.getElementById('dimBars');
     dimBars.innerHTML = '';
     Object.keys(scores).forEach(function(key){
       var d = dims[key];
       var dpct = Math.round((scores[key]/d.max)*100);
-      dimBars.innerHTML += '<div class="dim"><span>'+d.icon+' '+d.name+'</span><span style="font-weight:700;color:'+colors[key]+'">'+scores[key]+'/'+d.max+'</span></div>';
-      dimBars.innerHTML += '<div class="dim-bar-bg"><div class="dim-bar-fill" style="width:'+dpct+'%;background:'+colors[key]+'"></div></div>';
+      dimBars.innerHTML += '<div class="dim"><span>'+d.icon+' '+d.name+'</span><span style="font-weight:700;color:'+(colors[key]||'#ccc')+'">'+scores[key]+'/'+d.max+'</span></div>';
+      dimBars.innerHTML += '<div class="dim-bar-bg"><div class="dim-bar-fill" style="width:'+dpct+'%;background:'+(colors[key]||'#ccc')+'"></div></div>';
     });
 
+    // 推荐国家
     var ctDiv = document.getElementById('countryTags');
     ctDiv.innerHTML = countries.map(function(c){ return '<span class="country-tag">'+c+'</span>'; }).join('');
+
+    // 判词/建议区
+    var verdictArea = document.getElementById('verdictArea');
+    if(version === 'student'){
+      var verdictText;
+      if(pct >= 85){
+        verdictText = '鉴定结果：你的灵魂里住着一个世界公民。建议立刻开始准备材料，世界在等你。';
+      } else if(pct >= 70){
+        verdictText = '鉴定结果：你离留学圣体只差临门一脚。找个靠谱顾问聊聊，你会更有信心。';
+      } else if(pct >= 50){
+        verdictText = '鉴定结果：先别急着飞。建议先来一次独自旅行，或参加短期交换项目试试水。';
+      } else if(pct >= 30){
+        verdictText = '鉴定结果：别灰心！很多人都是先在国内练级再出去的。先提升语言和独立能力，再来测一次。';
+      } else {
+        verdictText = '鉴定结果：留学不是万能的。你在国内也能发光，关键是想清楚自己要什么。';
+      }
+      verdictArea.innerHTML = '<div class="verdict-box" style="text-align:center"><span style="font-size:15px;color:var(--verdict-color);line-height:1.7">'+verdictText+'</span></div>';
+    } else {
+      // 家长版理性建议
+      var advice = generateParentAdvice(scores, dims);
+      verdictArea.innerHTML = '<div class="verdict-box"><h3>📋 评估分析与建议</h3>'+advice+'</div>';
+    }
+
+    // 切换链接
+    var switchLink = document.getElementById('switchLink');
+    if(version === 'student'){
+      switchLink.textContent = '切换到 👨‍👩‍👧 家长观察版 →';
+    } else {
+      switchLink.textContent = '切换到 🎓 学生自测版 →';
+    }
   }
 
-  function startQuiz(){
+  function generateParentAdvice(scores, dims){
+    var dimKeys = Object.keys(dims);
+    var parts = [];
+    var lowDims = [];
+    var highDims = [];
+
+    dimKeys.forEach(function(k){
+      var pct = Math.round((scores[k]/dims[k].max)*100);
+      if(pct >= 75){
+        highDims.push({name:dims[k].name, icon:dims[k].icon, pct:pct});
+      } else if(pct <= 50){
+        lowDims.push({name:dims[k].name, icon:dims[k].icon, pct:pct});
+      }
+    });
+
+    var html = '';
+
+    if(highDims.length > 0){
+      html += '<p style="margin-bottom:12px"><strong>👍 优势维度：</strong></p>';
+      html += '<ul style="margin-bottom:18px;padding-left:20px;color:#ccc;line-height:1.9">';
+      highDims.forEach(function(d){
+        html += '<li>'+d.icon+' <strong>'+d.name+'</strong>（'+d.pct+'分）表现较好，这是孩子留学的重要底气，建议继续保持。';
+      });
+      html += '</ul>';
+    }
+
+    if(lowDims.length > 0){
+      html += '<p style="margin-bottom:12px"><strong>📌 需要关注的维度：</strong></p>';
+      html += '<ul style="margin-bottom:18px;padding-left:20px;color:#ccc;line-height:1.9">';
+      lowDims.forEach(function(d){
+        var suggestion = '';
+        if(d.name.indexOf('经济') !== -1) suggestion = '建议提前做好留学财务规划，了解奖学金、助学贷款等途径，也可考虑性价比更高的留学目的地。';
+        else if(d.name.indexOf('自主') !== -1 || d.name.indexOf('学习') !== -1) suggestion = '可以逐渐减少对孩子的监督，鼓励他/她制定自己的学习计划并承担后果。';
+        else if(d.name.indexOf('自理') !== -1 || d.name.indexOf('生活') !== -1) suggestion = '多给孩子独立生活的机会，比如短期住校、独自旅行、分担家务等。';
+        else if(d.name.indexOf('情绪') !== -1 || d.name.indexOf('韧性') !== -1) suggestion = '关注孩子的情绪管理能力，可以通过运动、阅读或心理咨询帮助建立更健康的应对机制。';
+        else if(d.name.indexOf('社交') !== -1) suggestion = '鼓励孩子参加团队活动和社交场合，也可以从小范围的兴趣小组开始逐步扩展。';
+        else if(d.name.indexOf('目标') !== -1) suggestion = '多和孩子探讨未来方向，一起做学校和专业的调研，帮助孩子建立清晰的规划意识。';
+        else suggestion = '建议针对性地加强这一方面的锻炼和引导。';
+        html += '<li>'+d.icon+' <strong>'+d.name+'</strong>（'+d.pct+'分）得分偏低。'+suggestion+'</li>';
+      });
+      html += '</ul>';
+    }
+
+    if(highDims.length === 0 && lowDims.length === 0){
+      html += '<p style="color:#ccc;line-height:1.8">各项维度表现较为均衡，没有明显的短板。建议继续保持，同时可以进一步深入了解目标国家和学校的具体要求，做到有备无患。</p>';
+    }
+
+    html += '<p style="color:#999;font-size:13px;margin-top:8px">💡 以上分析基于家长观察视角，建议与孩子本人充分沟通后再做决策。留学的核心是孩子自己的意愿和能力，家长的角色是支持者和引路人。</p>';
+
+    return html;
+  }
+
+  // ========== 启动 ==========
+  function startQuiz(ver){
+    initForVersion(ver);
     curQ = 0;
-    scores = {economy:0,language:0,independence:0,adapt:0,grittiness:0,motivation:0};
     showScreen('quiz');
     document.getElementById('progressArea').style.display = 'block';
     renderQuestion();
@@ -306,17 +637,27 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
     document.getElementById('progressArea').style.display = 'none';
   }
 
-  // 绑定按钮事件
-  document.addEventListener('DOMContentLoaded', function(){
-    document.getElementById('startBtn').addEventListener('click', startQuiz);
-    document.getElementById('retryBtn').addEventListener('click', retryQuiz);
-  });
-
-  // 如果DOMContentLoaded已经触发，直接绑定
-  if(document.readyState === 'interactive' || document.readyState === 'complete'){
-    document.getElementById('startBtn').addEventListener('click', startQuiz);
-    document.getElementById('retryBtn').addEventListener('click', retryQuiz);
+  function switchVersion(){
+    var newVer = (version === 'student') ? 'parent' : 'student';
+    startQuiz(newVer);
   }
+
+  // 绑定事件
+  function bindEvents(){
+    document.getElementById('btnStudent').addEventListener('click', function(){ startQuiz('student'); });
+    document.getElementById('btnParent').addEventListener('click', function(){ startQuiz('parent'); });
+    document.getElementById('retryBtn').addEventListener('click', retryQuiz);
+    document.getElementById('switchLink').addEventListener('click', switchVersion);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', bindEvents);
+  } else {
+    bindEvents();
+  }
+
+  // 默认初始化学生版维度（首页展示用）
+  initForVersion('student');
 })();
 </script>
 </body>
