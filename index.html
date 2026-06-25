@@ -134,9 +134,6 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
 .retry-btn{background:var(--btn-bg);box-shadow:0 4px 20px var(--btn-shadow);padding:14px 48px}
 .retry-btn:hover{box-shadow:0 8px 30px var(--btn-hover-shadow)}
 .footer-note{margin-top:20px;font-size:12px;color:#666;line-height:1.6}
-.verdict-box{border-radius:16px;padding:24px;margin:16px 0;text-align:left;background:var(--verdict-bg);border:1px solid var(--verdict-border)}
-.verdict-box p{font-size:15px;color:var(--verdict-color);line-height:1.8}
-.verdict-box h3{font-size:18px;margin-bottom:12px;color:var(--card-accent)}
 .switch-version{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
 .switch-version a{color:var(--switch-color);text-decoration:none;font-size:14px;transition:color .2s;cursor:pointer}
 .switch-version a:hover{color:var(--switch-hover);text-decoration:underline}
@@ -184,6 +181,7 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
     <div class="result-score" id="scoreNum">0</div>
     <div class="result-grade" id="gradeText"></div>
     <div class="result-tagline" id="taglineText"></div>
+    <div id="approachArea"></div>
     <div class="result-card">
       <h3>六维能力图</h3>
       <div id="dimBars"></div>
@@ -192,7 +190,6 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
       <h3>推荐留学方向</h3>
       <div class="country-match" id="countryTags"></div>
     </div>
-    <div id="verdictArea"></div>
     <button class="btn retry-btn" id="retryBtn">再来一次</button>
     <div class="switch-version">
       <a id="switchLink">切换到另一个版本 →</a>
@@ -207,21 +204,21 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
 (function(){
   // ========== 维度定义 ==========
   var studentDims = {
-    economy:{name:'经济力',icon:'💰',max:12},
-    language:{name:'语言力',icon:'🗣️',max:12},
-    independence:{name:'独立力',icon:'🛠️',max:12},
-    adapt:{name:'适应力',icon:'🌍',max:12},
-    grittiness:{name:'抗压力',icon:'💪',max:12},
-    motivation:{name:'内驱力',icon:'🔥',max:12}
+    economy:{name:'经济力',icon:'💰',max:8},
+    language:{name:'语言力',icon:'🗣️',max:8},
+    independence:{name:'独立力',icon:'🛠️',max:8},
+    adapt:{name:'适应力',icon:'🌍',max:8},
+    grittiness:{name:'抗压力',icon:'💪',max:8},
+    motivation:{name:'内驱力',icon:'🔥',max:8}
   };
 
   var parentDims = {
-    economy:{name:'经济准备度',icon:'💰',max:12},
-    autonomy:{name:'自主学习力',icon:'📚',max:12},
-    independence:{name:'生活自理力',icon:'🛠️',max:12},
-    resilience:{name:'情绪韧性',icon:'🌍',max:12},
-    social:{name:'社交融入力',icon:'💪',max:12},
-    clarity:{name:'目标清晰度',icon:'🎯',max:12}
+    economy:{name:'经济准备度',icon:'💰',max:8},
+    autonomy:{name:'自主学习力',icon:'📚',max:8},
+    independence:{name:'生活自理力',icon:'🛠️',max:8},
+    resilience:{name:'情绪韧性',icon:'🌍',max:8},
+    social:{name:'社交融入力',icon:'💪',max:8},
+    clarity:{name:'目标清晰度',icon:'🎯',max:8}
   };
 
   // ========== 学生版题库 ==========
@@ -443,90 +440,109 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
   function animateScore(target, cb){
     var el = document.getElementById('scoreNum');
     var cur = 0;
-    var step = Math.max(1, Math.ceil(target/40));
+    var step = Math.max(1, Math.ceil(target/30));
     var timer = setInterval(function(){
       cur += step;
       if(cur >= target){ cur = target; clearInterval(timer); el.textContent = cur; if(cb) cb(); }
       else { el.textContent = cur; }
-    }, 30);
+    }, 25);
+  }
+
+  // ========== 结果页：五种留学人格类型 ==========
+  function getTypeInfo(total, pct, isParent){
+    var type, tag, portrait, approach, countries;
+
+    if(pct >= 85 || total >= 41){
+      type = '开拓者';
+      if(isParent){
+        tag = '开拓者 · 孩子已经准备好了';
+        portrait = '孩子像是已经在跑道上热身完毕的选手，只等发令枪响。独立、抗压、目标清晰——这些留学核心素质都拉满了。作为家长，你现在最需要做的是给他信任和空间。';
+      } else {
+        tag = '开拓者 · 世界是我的课堂';
+        portrait = '你像是已经在跑道上热身完毕的选手，只等发令枪响。独立、抗压、目标清晰——这些留学核心素质你都拉满了。';
+      }
+      approach = ['直接申请美英加澳名校', '冲刺奖学金', '同时申请2-3个国家拉开梯度'];
+      countries = ['🇺🇸美国', '🇬🇧英国', '🇨🇦加拿大', '🇦🇺澳大利亚'];
+    } else if(pct >= 70 || total >= 34){
+      type = '探索者';
+      if(isParent){
+        tag = '探索者 · 孩子只差临门一脚';
+        portrait = '方向感已经很强了，差的那点不在能力，在经验。就像登山者离山顶最后几百米，缺的不是体力，是一口气。作为家长，你现在最需要做的是帮他找到突破的方向，而不是替他做决定。';
+      } else {
+        tag = '探索者 · 差一点就起飞';
+        portrait = '方向感已经很强了，差的那点不在能力，在经验。就像登山者离山顶最后几百米，缺的不是体力，是一口气。';
+      }
+      approach = ['暑校/短期交换试水', '一年突破语言或学术短板', '咨询专业顾问精准定位'];
+      countries = ['🇨🇦加拿大', '🇦🇺澳大利亚', '🇳🇱荷兰', '🇩🇪德国'];
+    } else if(pct >= 55 || total >= 27){
+      type = '慢热型';
+      if(isParent){
+        tag = '慢热型 · 孩子需要按自己的节奏来';
+        portrait = '孩子不是不能去，是需要用自己的节奏预热。慢热的人往往走得更稳，因为会在出发前把每一步都想清楚。作为家长，你现在最需要做的是耐心陪伴，别拿他和别人比进度。';
+      } else {
+        tag = '慢热型 · 按自己的节奏来';
+        portrait = '你不是不能去，是需要用自己的节奏预热。慢热的人往往走得更稳，因为会在出发前把每一步都想清楚。';
+      }
+      approach = ['优先亚洲近邻', '中外合作办学2+2', '先来一次独自出国旅行练手'];
+      countries = ['🇸🇬新加坡', '🇯🇵日本', '🇲🇾马来西亚', '🇰🇷韩国'];
+    } else if(pct >= 40 || total >= 20){
+      type = '体验派';
+      if(isParent){
+        tag = '体验派 · 孩子适合先尝鲜';
+        portrait = '孩子对世界的向往是真实的，现阶段更适合"尝鲜"而非"定居"。很多留学大佬都是从一次海外义工开始的。作为家长，你现在最需要做的是鼓励他迈出第一步，哪怕只是短期体验。';
+      } else {
+        tag = '体验派 · 先去尝尝鲜';
+        portrait = '你对世界的向往是真实的，现阶段更适合"尝鲜"而非"定居"。很多留学大佬都是从一次海外义工开始的。';
+      }
+      approach = ['间隔年游学', '海外义工/实习2-6个月', '语言学校短期课程'];
+      countries = ['🇹🇭泰国义工', '🇳🇿新西兰打工度假', '🇪🇸西班牙语言学校', '🇭🇰香港短期交换'];
+    } else {
+      type = '观望者';
+      if(isParent){
+        tag = '观望者 · 孩子的好奇心是最好的起点';
+        portrait = '孩子对世界充满好奇，这份好奇心本身就是最珍贵的东西。观望不是退缩，是在找到最适合自己的路之前，不随便踏出一步。作为家长，你现在最需要做的是保护这份好奇心，给他时间和空间去探索。';
+      } else {
+        tag = '观望者 · 好奇心是最好的起点';
+        portrait = '你对世界充满好奇，这份好奇心本身就是最珍贵的东西。观望不是退缩，是在找到最适合自己的路之前，不随便踏出一步。';
+      }
+      approach = ['国际线上课程Coursera/edX', '模联/国际学生论坛', '国内名校交换', '系统提升语言'];
+      countries = ['🌐国际线上课程', '🇨🇳国内名校交换', '🇭🇰香港暑期课程', '短期访学'];
+    }
+
+    return {tag: tag, portrait: portrait, approach: approach, countries: countries};
   }
 
   function showResult(){
     showScreen('result');
     document.getElementById('progressArea').style.display = 'none';
 
-    var total=0, maxTotal=0;
+    var total = 0;
     Object.keys(dims).forEach(function(k){
       total += scores[k];
-      maxTotal += dims[k].max;
     });
+    var maxTotal = Object.keys(dims).length * 8; // 48分制
     var pct = Math.round((total/maxTotal)*100);
 
-    // 更新标签
-    if(version === 'parent'){
-      document.getElementById('resultLabel').textContent = '孩子的留学适配指数';
-    } else {
-      document.getElementById('resultLabel').textContent = '你的留学适配指数';
-    }
+    document.getElementById('resultLabel').textContent = '综合指数';
 
     animateScore(pct, function(){
-      // 动画结束后展示详情
+      document.getElementById('scoreNum').textContent = pct;
     });
 
-    var grade, tagline, countries;
+    var typeInfo = getTypeInfo(total, pct, version === 'parent');
 
-    if(version === 'student'){
-      // 学生版分级
-      if(pct >= 85){
-        grade = '🌟 留学圣体';
-        tagline = '你就是为留学而生的！独立、抗压、语言全在线，去哪儿都能活得精彩。';
-        countries = ['🇺🇸 美国','🇬🇧 英国','🇨🇦 加拿大','🇦🇺 澳大利亚'];
-      } else if(pct >= 70){
-        grade = '🔥 潜力选手';
-        tagline = '基础扎实，少数维度加把劲就能起飞。建议针对性补短板。';
-        countries = ['🇨🇦 加拿大','🇦🇺 澳大利亚','🇳🇱 荷兰','🇩🇪 德国'];
-      } else if(pct >= 50){
-        grade = '🤔 待打磨型';
-        tagline = '有留学的潜质，但需要先在舒适区外多练练手，提升自理和适应能力。';
-        countries = ['🇸🇬 新加坡','🇲🇾 马来西亚','🇯🇵 日本','🇰🇷 韩国'];
-      } else if(pct >= 30){
-        grade = '🛑 需要好好想想';
-        tagline = '目前的状态直接出国可能会比较吃力。不是说你不行，是时机还没到。';
-        countries = ['🇨🇳 国内名校也不错','🇭🇰 香港（中英环境过渡）'];
-      } else {
-        grade = '🏠 先别急着飞';
-        tagline = '现阶段在国内深耕可能是更好的选择。留学不是唯一的路，适合自己的才是最好的。';
-        countries = ['🇨🇳 国内深耕','可以考虑短期游学体验'];
-      }
-    } else {
-      // 家长版分级
-      if(pct >= 85){
-        grade = '✅ 很放心——孩子准备好了';
-        tagline = '孩子在各个维度都表现出较强的留学适应性，无论是经济规划、自主能力还是心理韧性，都让人比较放心。';
-        countries = ['🇺🇸 美国','🇬🇧 英国','🇨🇦 加拿大','🇦🇺 澳大利亚'];
-      } else if(pct >= 70){
-        grade = '👍 基本放心——差一点火候';
-        tagline = '孩子整体基础不错，但在某些维度上还有提升空间。针对性地补一补短板，留学之路会更顺畅。';
-        countries = ['🇨🇦 加拿大','🇦🇺 澳大利亚','🇳🇱 荷兰','🇩🇪 德国'];
-      } else if(pct >= 50){
-        grade = '🔧 需要练练——先在国内磨一磨';
-        tagline = '孩子具备一定的留学潜质，但目前部分核心能力尚未成熟。建议先在国内通过短期交换、独立生活等方式锻炼。';
-        countries = ['🇸🇬 新加坡','🇲🇾 马来西亚','🇯🇵 日本','🇰🇷 韩国'];
-      } else if(pct >= 30){
-        grade = '⏳ 再等等——时机还不成熟';
-        tagline = '以孩子目前的状态，直接出国可能会面临较大挑战。不妨先在国内打好基础，等各项能力再成长一些。';
-        countries = ['🇨🇳 国内名校也不错','🇭🇰 香港（中英环境过渡）'];
-      } else {
-        grade = '🏠 先别考虑——在国内打好基础';
-        tagline = '现阶段孩子可能更适合在国内深耕。留学不是唯一出路，在国内扎扎实实成长同样有很多机会。';
-        countries = ['🇨🇳 国内深耕','可以考虑短期游学体验'];
-      }
-    }
+    document.getElementById('gradeText').textContent = typeInfo.tag;
+    document.getElementById('taglineText').textContent = typeInfo.portrait;
 
-    document.getElementById('gradeText').textContent = grade;
-    document.getElementById('taglineText').textContent = tagline;
+    // 推荐打开方式
+    var approachHtml = '<div class="result-card"><h3>推荐打开方式</h3><ul style="padding-left:20px;color:#ccc;line-height:2">';
+    typeInfo.approach.forEach(function(item){
+      approachHtml += '<li>' + item + '</li>';
+    });
+    approachHtml += '</ul></div>';
+    document.getElementById('approachArea').innerHTML = approachHtml;
 
-    // 六维条形图
+    // 六维条形图 (满分8)
     var dimBars = document.getElementById('dimBars');
     dimBars.innerHTML = '';
     Object.keys(scores).forEach(function(key){
@@ -536,31 +552,9 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
       dimBars.innerHTML += '<div class="dim-bar-bg"><div class="dim-bar-fill" style="width:'+dpct+'%;background:'+(colors[key]||'#ccc')+'"></div></div>';
     });
 
-    // 推荐国家
+    // 推荐去向
     var ctDiv = document.getElementById('countryTags');
-    ctDiv.innerHTML = countries.map(function(c){ return '<span class="country-tag">'+c+'</span>'; }).join('');
-
-    // 判词/建议区
-    var verdictArea = document.getElementById('verdictArea');
-    if(version === 'student'){
-      var verdictText;
-      if(pct >= 85){
-        verdictText = '鉴定结果：你的灵魂里住着一个世界公民。建议立刻开始准备材料，世界在等你。';
-      } else if(pct >= 70){
-        verdictText = '鉴定结果：你离留学圣体只差临门一脚。找个靠谱顾问聊聊，你会更有信心。';
-      } else if(pct >= 50){
-        verdictText = '鉴定结果：先别急着飞。建议先来一次独自旅行，或参加短期交换项目试试水。';
-      } else if(pct >= 30){
-        verdictText = '鉴定结果：别灰心！很多人都是先在国内练级再出去的。先提升语言和独立能力，再来测一次。';
-      } else {
-        verdictText = '鉴定结果：留学不是万能的。你在国内也能发光，关键是想清楚自己要什么。';
-      }
-      verdictArea.innerHTML = '<div class="verdict-box" style="text-align:center"><span style="font-size:15px;color:var(--verdict-color);line-height:1.7">'+verdictText+'</span></div>';
-    } else {
-      // 家长版理性建议
-      var advice = generateParentAdvice(scores, dims);
-      verdictArea.innerHTML = '<div class="verdict-box"><h3>📋 评估分析与建议</h3>'+advice+'</div>';
-    }
+    ctDiv.innerHTML = typeInfo.countries.map(function(c){ return '<span class="country-tag">'+c+'</span>'; }).join('');
 
     // 切换链接
     var switchLink = document.getElementById('switchLink');
@@ -569,58 +563,6 @@ body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gr
     } else {
       switchLink.textContent = '切换到 🎓 学生自测版 →';
     }
-  }
-
-  function generateParentAdvice(scores, dims){
-    var dimKeys = Object.keys(dims);
-    var parts = [];
-    var lowDims = [];
-    var highDims = [];
-
-    dimKeys.forEach(function(k){
-      var pct = Math.round((scores[k]/dims[k].max)*100);
-      if(pct >= 75){
-        highDims.push({name:dims[k].name, icon:dims[k].icon, pct:pct});
-      } else if(pct <= 50){
-        lowDims.push({name:dims[k].name, icon:dims[k].icon, pct:pct});
-      }
-    });
-
-    var html = '';
-
-    if(highDims.length > 0){
-      html += '<p style="margin-bottom:12px"><strong>👍 优势维度：</strong></p>';
-      html += '<ul style="margin-bottom:18px;padding-left:20px;color:#ccc;line-height:1.9">';
-      highDims.forEach(function(d){
-        html += '<li>'+d.icon+' <strong>'+d.name+'</strong>（'+d.pct+'分）表现较好，这是孩子留学的重要底气，建议继续保持。';
-      });
-      html += '</ul>';
-    }
-
-    if(lowDims.length > 0){
-      html += '<p style="margin-bottom:12px"><strong>📌 需要关注的维度：</strong></p>';
-      html += '<ul style="margin-bottom:18px;padding-left:20px;color:#ccc;line-height:1.9">';
-      lowDims.forEach(function(d){
-        var suggestion = '';
-        if(d.name.indexOf('经济') !== -1) suggestion = '建议提前做好留学财务规划，了解奖学金、助学贷款等途径，也可考虑性价比更高的留学目的地。';
-        else if(d.name.indexOf('自主') !== -1 || d.name.indexOf('学习') !== -1) suggestion = '可以逐渐减少对孩子的监督，鼓励他/她制定自己的学习计划并承担后果。';
-        else if(d.name.indexOf('自理') !== -1 || d.name.indexOf('生活') !== -1) suggestion = '多给孩子独立生活的机会，比如短期住校、独自旅行、分担家务等。';
-        else if(d.name.indexOf('情绪') !== -1 || d.name.indexOf('韧性') !== -1) suggestion = '关注孩子的情绪管理能力，可以通过运动、阅读或心理咨询帮助建立更健康的应对机制。';
-        else if(d.name.indexOf('社交') !== -1) suggestion = '鼓励孩子参加团队活动和社交场合，也可以从小范围的兴趣小组开始逐步扩展。';
-        else if(d.name.indexOf('目标') !== -1) suggestion = '多和孩子探讨未来方向，一起做学校和专业的调研，帮助孩子建立清晰的规划意识。';
-        else suggestion = '建议针对性地加强这一方面的锻炼和引导。';
-        html += '<li>'+d.icon+' <strong>'+d.name+'</strong>（'+d.pct+'分）得分偏低。'+suggestion+'</li>';
-      });
-      html += '</ul>';
-    }
-
-    if(highDims.length === 0 && lowDims.length === 0){
-      html += '<p style="color:#ccc;line-height:1.8">各项维度表现较为均衡，没有明显的短板。建议继续保持，同时可以进一步深入了解目标国家和学校的具体要求，做到有备无患。</p>';
-    }
-
-    html += '<p style="color:#999;font-size:13px;margin-top:8px">💡 以上分析基于家长观察视角，建议与孩子本人充分沟通后再做决策。留学的核心是孩子自己的意愿和能力，家长的角色是支持者和引路人。</p>';
-
-    return html;
   }
 
   // ========== 启动 ==========
